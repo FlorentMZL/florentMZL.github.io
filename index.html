@@ -6,48 +6,92 @@
   <title>Florent Mazelet</title>
   <meta name="description" content="Academic homepage of Florent Mazelet: research, publications, talks and teaching.">
   <link rel="stylesheet" href="style.css">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="fr" href="fr.html">
 </head>
 <body>
-  <!-- Everything inside <mark> is a placeholder: replace the text and remove the tag.
-       List what is left with: grep -n "<mark>" index.html -->
+
 
   <header>
+    <div class="lang" role="group" aria-label="Language">
+      <a href="index.html" lang="en" hreflang="en" title="English" aria-label="English" aria-current="page"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg></a>
+      <a href="fr.html" lang="fr" hreflang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#fff" d="M0 0h60v40H0z"/><path fill="#000091" d="M0 0h20v40H0z"/><path fill="#e1000f" d="M40 0h20v40H40z"/></svg></a>
+    </div>
     <h1>Florent Mazelet</h1>
-    <p><mark>Position</mark>, <mark>team, institution</mark></p>
+    <p>PhD student in cryptography</p>
     <nav aria-label="Sections">
-      <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#talks">Talks</a>
       <a href="#teaching">Teaching</a>
-      <a href="#contact">Contact</a>
     </nav>
   </header>
 
+  <aside id="contact" aria-label="Contact">
+
+    <div class="photo">
+      <p>Photo coming soon!<br>
+      <a href="https://cataas.com/cat" onclick="showCat(this); return false">A cat photo instead</a><sup><a href="#fn1">(1)</a></sup></p>
+    </div>
+    <script>
+      function showCat(link) {
+        const box = document.createElement("div");
+        const img = document.createElement("img");
+        const button = document.createElement("button");
+        const draw = () => {
+          button.disabled = true;
+          img.src = link.href + "?width=400&t=" + Date.now();
+        };
+        box.className = "cat";
+        img.className = "photo";
+        img.alt = "A cat";
+        button.type = "button";
+        button.innerHTML = "Another cat <sup>(1)</sup>";
+        button.onclick = draw;
+        img.onload = () => {
+          button.disabled = false;
+          if (!box.isConnected) link.closest(".photo").replaceWith(box);
+        };
+        img.onerror = () => { location.href = link.href; };
+        box.append(img, button);
+        draw();
+      }
+    </script>
+    <ul>
+      <li>first.last [at] inria.fr</li>
+      <li><a href="https://github.com/FlorentMZL">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/florent-mazelet-a7975a283/">LinkedIn</a></li>
+      <li><a href="https://orcid.org/0009-0001-0286-2224">ORCID</a></li>
+    </ul>
+  </aside>
+
   <main>
     <section id="about">
-      <!-- Photo: put the file in files/ and uncomment.
-      <img class="portrait" src="files/photo.jpg" alt="Portrait of Florent Mazelet" width="150" height="190"> -->
-      <p><mark>Two or three sentences: what you work on, where, and with whom.</mark></p>
-      <!-- CV: put the file in files/ and uncomment.
-      <p><a href="files/cv.pdf">Curriculum vitae (PDF)</a></p> -->
-    </section>
+      <p>I am a PhD student in the COSMIQ team at Inria Paris, supervised by Gaëtan Leurent and María Naya-Plasencia. My research focuses on the security analysis of cryptographic primitives, in particular block ciphers and stream ciphers.
+      Previously, I studied at Université Paris Cité (formerly Université de Paris (formerly Paris 7)), where I completed the MICS double master's degree.</p>
 
-    <section id="research">
-      <h2>Research</h2>
-      <p><mark>Research interests, in a short paragraph.</mark></p>
     </section>
 
     <section id="publications">
       <h2>Publications</h2>
-      <!-- One <h3> per year, one <li> per paper, most recent first. -->
-      <h3><mark>Year</mark></h3>
+      <h3>2026</h3>
       <ul class="entries">
         <li>
-          <strong><mark>Paper title</mark></strong><br>
-          <mark>Authors</mark><br>
-          <em><mark>Venue</mark></em>
-          <!-- Links, once available:
-          <br><a href="https://doi.org/...">DOI</a> · <a href="https://eprint.iacr.org/...">ePrint</a> · <a href="files/paper.pdf">PDF</a> · <a href="https://github.com/...">Code</a> -->
+          <strong>Draco V1 is less secure than Draco</strong><br>
+          Gaëtan Leurent, Florent Mazelet<br>
+          <em>Cryptology ePrint Archive, Paper 2026/3189</em><br>
+          <a href="https://eprint.iacr.org/2026/3189">ePrint</a>
+        </li>
+        <li>
+          <strong>Practical Master-Key Recovery against Blink64 in the Weak-Key Setting</strong><br>
+          Merlin Fruchon, Florent Mazelet<br>
+          <em>Cryptology ePrint Archive, Paper 2026/3168</em><br>
+          <a href="https://eprint.iacr.org/2026/3168">ePrint</a>
+        </li>
+        <li>
+          <strong>Improved Related-Key Attacks on AES-192</strong><br>
+          Florent Mazelet, María Naya-Plasencia<br>
+          <em>SAC 2026</em><br>
+          <a href="https://sacworkshop.org/SAC26/preproceedings/SAC2026_1-final21.pdf">PDF</a>
         </li>
       </ul>
     </section>
@@ -55,27 +99,23 @@
     <section id="talks">
       <h2>Talks</h2>
       <ul class="entries">
-        <li><strong><mark>Talk title</mark></strong><br><mark>Event, place, date</mark></li>
+        <li><strong>Improved Related-Key Attacks on AES-192</strong><br>SAC 2026, Ottawa, August 2026</li>
+        <li><strong>Cryptanalysis of ZUC</strong><br><span lang="fr">Journées Codes et Cryptographie</span>, Côte d'Opale, April 2026</li>
       </ul>
     </section>
 
     <section id="teaching">
       <h2>Teaching</h2>
       <ul class="entries">
-        <li><strong><mark>Course</mark></strong><br><mark>Level, institution, year, hours</mark></li>
+        <li><strong>Oral examinations in mathematics (<span lang="fr">colles</span>)</strong><br>Second-year undergraduate (L2 CUPGE), Université Paris Cité</li>
+        <li><strong>Object-oriented programming, tutorials and lab sessions</strong><br>Second-year undergraduate in computer science (L2), Université Paris Cité</li>
       </ul>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <dl>
-        <dt>Email</dt><dd><mark>first.last [at] domain</mark></dd>
-        <dt>Office</dt><dd><mark>Address</mark></dd>
-        <dt>Profiles</dt><dd><mark>ORCID, DBLP, HAL, GitHub</mark></dd>
-      </dl>
     </section>
   </main>
 
-  <footer><p>Last updated: <mark>month year</mark></p></footer>
+  <footer>
+    <p id="fn1"><sup>(1)</sup> Stolen from Emmeline!</p>
+    <p>Last updated: 29 December 2026</p>
+  </footer>
 </body>
 </html>

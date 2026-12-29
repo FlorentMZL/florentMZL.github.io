@@ -22,7 +22,10 @@
 * { box-sizing: border-box; }
 
 body {
-  max-width: 46rem;
+  display: grid;
+  grid-template: "side header" auto "side main" 1fr "side footer" auto / 11rem minmax(0, 1fr);
+  column-gap: 3rem;
+  max-width: 60rem;
   margin: 0 auto;
   padding: 3rem 1.25rem;
   background: var(--bg);
@@ -37,32 +40,51 @@ h3 { margin: 1.5rem 0 0.5rem; font-size: 1.05rem; color: var(--muted); }
 
 header p { margin: 0.25rem 0 1rem; color: var(--muted); }
 
+.lang { float: right; display: flex; gap: 0.6rem; margin: 0.6rem 0 0 1rem; line-height: 0; }
+.lang svg { width: 2.1rem; height: 1.4rem; border: 1px solid var(--line); }
+.lang a:not([aria-current]) { opacity: 0.4; }
+.lang a:not([aria-current]):is(:hover, :focus-visible) { opacity: 1; }
+.lang a[aria-current] { outline: 2px solid var(--link); outline-offset: 2px; }
+
 nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-bottom: 2rem; }
 
 a { color: var(--link); text-underline-offset: 0.15em; }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
-.portrait { float: right; margin: 0 0 1rem 1.5rem; object-fit: cover; }
-#about::after { content: ""; display: block; clear: both; }
+header { grid-area: header; }
+main { grid-area: main; }
+
+/* Left column: photo, then contact details */
+aside { grid-area: side; font-size: 0.95rem; }
+aside ul { margin: 1rem 0 0; padding: 0; list-style: none; }
+aside li { margin-bottom: 0.35rem; overflow-wrap: anywhere; }
+.photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+div.photo { display: grid; place-items: center; border: 1px dashed var(--muted); color: var(--muted); }
+div.photo p { margin: 0; padding: 0.5rem; text-align: center; }
+.cat button { width: 100%; margin-top: 0.5rem; padding: 0.3rem; border: 1px solid var(--link); background: none; color: var(--link); font: inherit; cursor: pointer; }
+.cat button:hover { background: var(--link); color: var(--bg); }
+.cat button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.cat button:disabled { opacity: 0.5; cursor: wait; }
 
 .entries { margin: 0; padding: 0; list-style: none; }
 .entries li { margin-bottom: 1rem; }
 
-dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.5rem; margin: 0; }
-dt { color: var(--muted); }
-dd { margin: 0; overflow-wrap: anywhere; }
+footer { grid-area: footer; margin-top: 3rem; color: var(--muted); font-size: 0.9rem; }
 
-footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; }
+sup { line-height: 0; }
 
 /* Placeholders still to be filled in */
 mark { background: var(--todo); color: inherit; }
 
-@media (max-width: 30rem) {
-  .portrait { float: none; display: block; margin: 0 0 1rem; }
+@media (max-width: 44rem) {
+  body { display: block; }
+  aside { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem; }
+  aside ul { margin: 0; }
+  aside > .photo, .cat { flex: none; width: 7rem; }
 }
 
 @media print {
-  nav { display: none; }
+  nav, .lang { display: none; }
   body { padding: 0; }
 }

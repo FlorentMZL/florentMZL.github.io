@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Florent Mazelet</title>
+  <meta name="description" content="Page professionnelle de Florent Mazelet : recherche, publications, exposés et enseignement.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="fr" href="fr.html">
+</head>
+<body>
+
+  <header>
+    <div class="lang" role="group" aria-label="Langue">
+      <a href="index.html" lang="en" hreflang="en" title="English" aria-label="English"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg></a>
+      <a href="fr.html" lang="fr" hreflang="fr" title="Français" aria-label="Français" aria-current="page"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#fff" d="M0 0h60v40H0z"/><path fill="#000091" d="M0 0h20v40H0z"/><path fill="#e1000f" d="M40 0h20v40H40z"/></svg></a>
+    </div>
+    <h1>Florent Mazelet</h1>
+    <p>Doctorant en cryptographie</p>
+    <nav aria-label="Rubriques">
+      <a href="#publications">Publications</a>
+      <a href="#talks">Exposés</a>
+      <a href="#teaching">Enseignement</a>
+    </nav>
+  </header>
+
+  <aside id="contact" aria-label="Contact">
+
+    <div class="photo">
+      <p>Photo bientôt !<br>
+      <a href="https://cataas.com/cat" onclick="showCat(this); return false">Une photo de chat à la place</a><sup><a href="#fn1">(1)</a></sup></p>
+    </div>
+    <script>
+      function showCat(link) {
+        const box = document.createElement("div");
+        const img = document.createElement("img");
+        const button = document.createElement("button");
+        const draw = () => {
+          button.disabled = true;
+          img.src = link.href + "?width=400&t=" + Date.now();
+        };
+        box.className = "cat";
+        img.className = "photo";
+        img.alt = "Un chat";
+        button.type = "button";
+        button.innerHTML = "Un autre chat <sup>(1)</sup>";
+        button.onclick = draw;
+        img.onload = () => {
+          button.disabled = false;
+          if (!box.isConnected) link.closest(".photo").replaceWith(box);
+        };
+        img.onerror = () => { location.href = link.href; };
+        box.append(img, button);
+        draw();
+      }
+    </script>
+    <ul>
+      <li>prenom.nom [at]inria.fr</li>
+      <li><a href="https://github.com/FlorentMZL">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/florent-mazelet-a7975a283/">LinkedIn</a></li>
+      <li><a href="https://orcid.org/0009-0001-0286-2224">ORCID</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <section id="about">
+      <p>Je suis doctorant au sein de l'équipe COSMIQ à INRIA Paris, sous la direction de Gaëtan Leurent et María Naya-Plasencia. Mes recherches portent sur l'analyse de la sécurité de 
+        primitives cryptographiques, particulièrement les chiffrements par bloc et les chiffrements à flot.
+      Précédemment, j'ai étudié à l'Université Paris Cité (ex Université de Paris (ex Paris 7)) où j'ai fait le Double Master MICS.</p>
+
+    </section>
+
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <h3>2026</h3>
+      <ul class="entries">
+        <li>
+          <strong lang="en">Draco V1 is less secure than Draco</strong><br>
+          Gaëtan Leurent, Florent Mazelet<br>
+          <em>Cryptology ePrint Archive, Paper 2026/3189</em><br>
+          <a href="https://eprint.iacr.org/2026/3189">ePrint</a>
+        </li>
+        <li>
+          <strong lang="en">Practical Master-Key Recovery against Blink64 in the Weak-Key Setting</strong><br>
+          Merlin Fruchon, Florent Mazelet<br>
+          <em>Cryptology ePrint Archive, Paper 2026/3168</em><br>
+          <a href="https://eprint.iacr.org/2026/3168">ePrint</a>
+        </li>
+        <li>
+          <strong lang="en">Improved Related-Key Attacks on AES-192</strong><br>
+          Florent Mazelet, María Naya-Plasencia<br>
+          <em>SAC 2026</em><br>
+          <a href="https://sacworkshop.org/SAC26/preproceedings/SAC2026_1-final21.pdf">PDF</a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="talks">
+      <h2>Exposés</h2>
+      <ul class="entries">
+        <li><strong> Improved Related-Key Attacks on AES-192</strong><br>SAC 2026, Ottawa, août 2026 </li>
+        <li><strong> Cryptanalysis of ZUC </strong><br>Journées Codes et Cryptographie, Côte d'Opale, avril 2026 </li>
+
+      </ul>
+    </section>
+
+    <section id="teaching">
+      <h2>Enseignement</h2>
+      <ul class="entries">
+        <li><strong>Colles de Mathématiques</strong><br>L2 CUPGE, Université Paris Cité</li>
+
+        <li><strong>TD et TP de Programmation Orientée Objet</strong><br>L2 Informatique, Université Paris Cité</li>
+
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p id="fn1"><sup>(1)</sup> Volé à Emmeline !</p>
+    <p>Dernière mise à jour : 29/12/2026</p>
+  </footer>
+</body>
+</html>
+<!-- 67 -->
