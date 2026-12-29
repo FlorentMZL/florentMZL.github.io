@@ -57,7 +57,8 @@ main { grid-area: main; }
 
 /* Left column: photo, then contact details */
 aside { grid-area: side; font-size: 0.95rem; }
-aside ul { margin: 1rem 0 0; padding: 0; list-style: none; }
+aside h2 { margin: 1.25rem 0 0.5rem; font-size: 1.1rem; }
+aside ul { margin: 0; padding: 0; list-style: none; }
 aside li { margin-bottom: 0.35rem; overflow-wrap: anywhere; }
 .photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 div.photo { display: grid; place-items: center; border: 1px dashed var(--muted); color: var(--muted); }
@@ -80,7 +81,7 @@ mark { background: var(--todo); color: inherit; }
 @media (max-width: 44rem) {
   body { display: block; }
   aside { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem; }
-  aside ul { margin: 0; }
+  aside h2 { margin-top: 0; }
   aside > .photo, .cat { flex: none; width: 7rem; }
 }
 
